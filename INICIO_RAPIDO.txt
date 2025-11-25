@@ -1,0 +1,136 @@
+╔════════════════════════════════════════════════════════════════╗
+║     GUÍA PASO A PASO: EJECUTAR APP PROVEEDOR JPA              ║
+╚════════════════════════════════════════════════════════════════╝
+
+📥 PASO 1: DESCARGAR TOMCAT (2 minutos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La página de descarga está abierta en tu navegador:
+https://tomcat.apache.org/download-10.cgi
+
+1. Busca la sección: "Binary Distributions" → "Core"
+2. Click en: "64-bit Windows zip (pgp, sha512)"
+   └─ Archivo: apache-tomcat-10.1.xx-windows-x64.zip
+3. Guarda el archivo (aprox. 12 MB)
+
+
+📂 PASO 2: EXTRAER TOMCAT (1 minuto)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Ve a tu carpeta de Descargas
+2. Click derecho en: apache-tomcat-10.1.xx-windows-x64.zip
+3. Selecciona: "Extraer todo..." o "Extract Here"
+4. Copia la carpeta extraída (apache-tomcat-10.1.xx) a:
+   
+   📁 D:\persistencia y datos transaccionales\App_Proveedor_JPA\
+
+5. Renombra la carpeta a: "tomcat" (sin números ni versión)
+
+   ESTRUCTURA FINAL:
+   D:\persistencia y datos transaccionales\App_Proveedor_JPA\
+   ├── tomcat\                    ← Carpeta renombrada
+   │   ├── bin\
+   │   ├── conf\
+   │   ├── lib\
+   │   ├── webapps\              ← Aquí se desplegará la app
+   │   └── ...
+   ├── target\
+   │   └── App_Proveedor_JPA.war ← Tu aplicación compilada
+   └── iniciar-aplicacion.bat    ← Script para ejecutar
+
+
+🚀 PASO 3: EJECUTAR LA APLICACIÓN (30 segundos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Doble click en: iniciar-aplicacion.bat
+   
+   Este script hará automáticamente:
+   ✓ Copiar el WAR a tomcat\webapps\
+   ✓ Verificar que PostgreSQL esté corriendo
+   ✓ Iniciar Tomcat
+   ✓ Desplegar tu aplicación
+
+2. Espera 10-15 segundos (verás logs en la consola)
+
+3. Tu navegador se abrirá automáticamente en:
+   http://localhost:8080/App_Proveedor_JPA/
+
+
+🌐 ACCEDER A LA APLICACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+URL: http://localhost:8080/App_Proveedor_JPA/
+
+O manualmente abre tu navegador y ve a esa dirección.
+
+
+✅ VERIFICACIÓN PRE-EJECUCIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Antes de ejecutar, asegúrate de tener:
+
+[✓] PostgreSQL corriendo
+    └─ Verificar: Abre pgAdmin o busca el servicio "postgresql-x64-16"
+
+[✓] Base de datos "sabor_paisa" creada
+    └─ Con el backup importado: backup_sabor_paisa.sql
+
+[✓] Configuración correcta en persistence.xml
+    └─ Usuario: postgres
+    └─ Contraseña: admin
+    └─ Puerto: 5432
+
+
+🛠️ COMANDOS ÚTILES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Iniciar aplicación:
+  → Doble click en: iniciar-aplicacion.bat
+
+Detener Tomcat:
+  → Cierra la ventana de consola
+  → O ejecuta: tomcat\bin\shutdown.bat
+
+Ver logs en tiempo real:
+  → tomcat\logs\catalina.out
+
+Recompilar proyecto:
+  → mvn clean package
+
+
+❗ SOLUCIÓN DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problema: Puerto 8080 ocupado
+Solución: 
+  1. Cierra otros programas que usen el puerto 8080
+  2. O edita: tomcat\conf\server.xml
+     Busca: <Connector port="8080"
+     Cambia a: <Connector port="8081"
+
+Problema: Error de conexión a PostgreSQL
+Solución:
+  1. Verifica que PostgreSQL esté corriendo
+  2. Verifica credenciales en: src\main\resources\META-INF\persistence.xml
+
+Problema: Página 404
+Solución:
+  1. Espera más tiempo (primera carga puede tardar 20-30 segundos)
+  2. Revisa los logs: tomcat\logs\catalina.out
+
+
+📞 AYUDA ADICIONAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Consulta los archivos:
+  • README.md - Documentación completa del proyecto
+  • INSTALACION.md - Guía detallada de instalación
+  • COMO_EJECUTAR.md - Opciones alternativas de ejecución
+
+
+═══════════════════════════════════════════════════════════════════
+
+¡Listo! Una vez completados estos 3 pasos, tu aplicación estará
+funcionando y podrás gestionar los proveedores de Sabor Paisa.
+
+═══════════════════════════════════════════════════════════════════

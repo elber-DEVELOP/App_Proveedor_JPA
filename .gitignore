@@ -1,0 +1,35 @@
+# App_Proveedor_JPA
+
+# Ignorar directorios de compilación
+target/
+build/
+out/
+
+# Ignorar archivos de IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+*~
+
+# Ignorar archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Ignorar archivos de logs
+*.log
+
+# Ignorar archivos temporales
+*.tmp
+*.bak
+*.backup
+
+# Ignorar archivos de Maven
+dependency-reduced-pom.xml
+
+# Ignorar archivos de configuración local
+persistence.xml.local
