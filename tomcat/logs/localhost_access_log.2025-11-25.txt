@@ -54,3 +54,4 @@
 0:0:0:0:0:0:0:1 - - [25/Nov/2025:05:23:20 -0500] "GET /App_Proveedor_JPA/ HTTP/1.1" 200 25057
 0:0:0:0:0:0:0:1 - - [25/Nov/2025:05:23:20 -0500] "GET /App_Proveedor_JPA/css/styles.css HTTP/1.1" 304 -
 0:0:0:0:0:0:0:1 - - [25/Nov/2025:05:23:34 -0500] "GET /App_Proveedor_JPA/ HTTP/1.1" 200 25057
+0:0:0:0:0:0:0:1 - - [25/Nov/2025:05:24:39 -0500] "GET /App_Proveedor_JPA/ HTTP/1.1" 200 25057
